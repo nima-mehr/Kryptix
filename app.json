@@ -11,8 +11,10 @@
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
-        "NSFaceIDUsageDescription": "Kryptix uses Face ID to unlock your password vault quickly and securely."
-      }
+        "NSFaceIDUsageDescription": "Kryptix uses Face ID to unlock your password vault quickly and securely.",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "bundleIdentifier": "com.anonymous.Kryptix"
     },
     "android": {
       "adaptiveIcon": {
