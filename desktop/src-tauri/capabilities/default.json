@@ -19,6 +19,8 @@
     "store:default",
     "dialog:default",
     "biometry:default",
+    "updater:default",
+    "process:default",
     {
       "identifier": "biometry:allow-has-data",
       "allow": [{ "domain": "com.kryptix.app" }]
