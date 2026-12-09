@@ -59,7 +59,7 @@ Kryptix is designed for people who want a serious, verifiable tool for their mos
 Full support for 14 languages with consistent LTR layout. Shell and settings are translated; panel strings continue to be wired to the translation system.
 
 ### Desktop
-Native desktop companion built with **Tauri 2 + React + TypeScript** (`desktop/`). Shared core package (`packages/core`) for encryption, types, and vault format. Full vault UI with Passwords, Recovery, and Hardcoded panels, import/export, auto-lock, and **in-app updates via GitHub Releases** (signed installers; local vault data in the OS app-data directory is preserved). See `desktop/UPDATES.md`.
+Native desktop companion built with **Tauri 2 + React + TypeScript** (`desktop/`). Shared core package (`packages/core`) for encryption, types, and vault format. Full vault UI with Passwords, Recovery, and Hardcoded panels, import/export, and auto-lock. New desktop builds are published on [GitHub Releases](https://github.com/nima-mehr/Kryptix/releases) for manual install (no in-app auto-update — the app stays fully offline). See `desktop/RELEASES.md`.
 
 ---
 
@@ -96,7 +96,7 @@ npm install
 npm run tauri dev
 ```
 
-See `desktop/README.md` (if present) and the packages under `packages/core` for shared encryption and vault format details. Desktop auto-update setup: `desktop/UPDATES.md`.
+See `desktop/README.md` (if present) and the packages under `packages/core` for shared encryption and vault format details. Desktop installers: `desktop/RELEASES.md`.
 
 ---
 

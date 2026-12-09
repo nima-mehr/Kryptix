@@ -39,7 +39,7 @@ const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: "How do desktop updates work?",
-    a: "Desktop builds check GitHub Releases for a newer signed version. You can also use Settings → Updates. Installers replace only the app binaries; your encrypted vault stays in the OS app-data folder and is not deleted. Always keep a .kryptix backup before major upgrades.",
+    a: "Kryptix is fully offline and does not phone home or auto-update. New desktop builds are published only on GitHub Releases. Download the installer for your platform from the Releases page and install over your existing app. Your encrypted vault stays in the OS app-data folder and is not deleted. Keep a .kryptix backup before major upgrades.",
   },
 ];
 
