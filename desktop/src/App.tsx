@@ -33,17 +33,13 @@ import {
   loadIdleTimeout,
   saveIdleTimeout,
 } from "./hooks/useIdleLock";
-import {
-  checkForUpdate,
-  downloadAndInstallUpdate,
-  relaunchAfterUpdate,
-  type AvailableUpdate,
-} from "./lib/updater";
 import "./App.css";
 
 type Mode = "loading" | "create" | "unlock" | "unlocked";
 
+/** Compact size for create / unlock — fits the login card + borders. */
 const LOGIN_SIZE = { width: 460, height: 500 };
+/** Working size once the vault is open. */
 const VAULT_SIZE = { width: 920, height: 640 };
 const LOGIN_MIN = { width: 420, height: 420 };
 const VAULT_MIN = { width: 720, height: 520 };
@@ -78,9 +74,6 @@ function App() {
   const [bioEnabled, setBioEnabled] = useState(isBiometricPrefEnabled);
   const [bioCanUnlock, setBioCanUnlock] = useState(false);
   const [bioBusy, setBioBusy] = useState(false);
-  const [updateBusy, setUpdateBusy] = useState(false);
-  const [availableUpdate, setAvailableUpdate] = useState<AvailableUpdate | null>(null);
-  const [updateProgress, setUpdateProgress] = useState<string>("");
   const toastId = useState(() => ({ n: 0 }))[0];
 
   const toast = useCallback((text: string, kind: ToastKind = "info") => {
@@ -140,24 +133,9 @@ function App() {
   });
 
   useEffect(() => {
-    if (mode !== "unlocked") return;
-    let cancelled = false;
-    (async () => {
-      try {
-        const u = await checkForUpdate();
-        if (!cancelled && u) setAvailableUpdate(u);
-      } catch {
-        /* offline or not configured */
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [mode]);
-
-  useEffect(() => {
     function onKey(e: KeyboardEvent) {
       const mod = e.ctrlKey || e.metaKey;
+
       if (e.key === "Escape") {
         if (exportOpen) {
           setExportOpen(false);
@@ -174,7 +152,9 @@ function App() {
         }
         return;
       }
+
       if (!mod) return;
+
       if (e.key === "l" || e.key === "L") {
         if (mode === "unlocked") {
           e.preventDefault();
@@ -274,7 +254,9 @@ function App() {
         toast("Biometric unlock disabled", "info");
       } else {
         const master = getSessionMaster();
-        if (!master) throw new Error("Unlock with your password first");
+        if (!master) {
+          throw new Error("Unlock with your password first");
+        }
         await enableBiometrics(master);
         setBioEnabled(true);
         setBioCanUnlock(true);
@@ -384,29 +366,13 @@ function App() {
                 )}
               </div>
             </div>
+
             {error && <p className="error">{error}</p>}
           </section>
         )}
 
         {mode === "unlocked" && (
           <div className="vault-shell">
-            {availableUpdate && !showSettings && (
-              <div className="update-banner">
-                <span>
-                  Update <strong>v{availableUpdate.version}</strong> available
-                  {availableUpdate.body
-                    ? " — " + availableUpdate.body.slice(0, 80)
-                    : ""}
-                </span>
-                <button
-                  className="btn sm primary"
-                  type="button"
-                  onClick={() => setShowSettings(true)}
-                >
-                  Review in Settings
-                </button>
-              </div>
-            )}
             <div className="vault-top">
               <VaultTabs active={section} onChange={setSection} />
               <div className="vault-top-actions">
@@ -448,7 +414,9 @@ function App() {
                   {IDLE_OPTIONS.map((o) => (
                     <button
                       key={o.ms}
-                      className={idleMs === o.ms ? "btn sm primary" : "btn sm"}
+                      className={
+                        idleMs === o.ms ? "btn sm primary" : "btn sm"
+                      }
                       onClick={() => changeIdle(o.ms)}
                     >
                       {o.label}
@@ -478,90 +446,6 @@ function App() {
                   )}
                 </div>
 
-                <span className="settings-label">Updates</span>
-                <div className="settings-options">
-                  <button
-                    className="btn sm"
-                    type="button"
-                    disabled={updateBusy}
-                    onClick={async () => {
-                      setUpdateBusy(true);
-                      setUpdateProgress("");
-                      try {
-                        const u = await checkForUpdate();
-                        if (!u) {
-                          setAvailableUpdate(null);
-                          toast("You are on the latest version", "success");
-                        } else {
-                          setAvailableUpdate(u);
-                          toast("Update " + u.version + " available", "info");
-                        }
-                      } catch (e) {
-                        toast(
-                          "Could not check for updates (offline or not configured yet)",
-                          "error"
-                        );
-                        console.warn(e);
-                      } finally {
-                        setUpdateBusy(false);
-                      }
-                    }}
-                  >
-                    {updateBusy ? "Checking…" : "Check for updates"}
-                  </button>
-                  {availableUpdate && (
-                    <button
-                      className="btn sm primary"
-                      type="button"
-                      disabled={updateBusy}
-                      onClick={async () => {
-                        setUpdateBusy(true);
-                        setUpdateProgress("Downloading…");
-                        try {
-                          let downloaded = 0;
-                          let total = 0;
-                          await downloadAndInstallUpdate(availableUpdate, (p) => {
-                            if (p.event === "Started" && p.contentLength) {
-                              total = p.contentLength;
-                              setUpdateProgress("Downloading…");
-                            } else if (p.event === "Progress" && p.chunkLength) {
-                              downloaded += p.chunkLength;
-                              if (total > 0) {
-                                const pct = Math.min(
-                                  100,
-                                  Math.round((downloaded / total) * 100)
-                                );
-                                setUpdateProgress("Downloading " + pct + "%");
-                              }
-                            } else if (p.event === "Finished") {
-                              setUpdateProgress("Installing…");
-                            }
-                          });
-                          setUpdateProgress("Restarting…");
-                          await relaunchAfterUpdate();
-                        } catch (e) {
-                          toast(String(e) || "Update failed", "error");
-                          setUpdateProgress("");
-                          setUpdateBusy(false);
-                        }
-                      }}
-                    >
-                      Install {availableUpdate.version}
-                    </button>
-                  )}
-                </div>
-                {(availableUpdate || updateProgress) && (
-                  <p className="settings-hint muted">
-                    {updateProgress
-                      ? updateProgress
-                      : availableUpdate
-                        ? "v" +
-                          availableUpdate.version +
-                          " ready — local vault data is kept"
-                        : ""}
-                  </p>
-                )}
-
                 <span className="settings-label">Help</span>
                 <div className="settings-options">
                   <button
@@ -587,7 +471,9 @@ function App() {
               </div>
             )}
 
-            {section === "passwords" && <PasswordsPanel key={"p-" + panelKey} />}
+            {section === "passwords" && (
+              <PasswordsPanel key={"p-" + panelKey} />
+            )}
             {section === "recovery" && (
               <RecoveryPhrasesPanel key={"r-" + panelKey} />
             )}
