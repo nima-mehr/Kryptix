@@ -1,17 +1,10 @@
-# Build signed desktop installers and publish a GitHub Release with
-# latest.json so in-app auto-updates work.
+# Build desktop installers and publish them on GitHub Releases.
+# Kryptix stays fully offline — no in-app auto-update, no phone-home.
 #
 # Trigger: push a version tag, e.g.  git tag v0.1.1 && git push origin v0.1.1
 #
-# Required repository secrets (Settings → Secrets and variables → Actions):
-#   TAURI_SIGNING_PRIVATE_KEY          — full contents of the private key file
-#   TAURI_SIGNING_PRIVATE_KEY_PASSWORD — password used when generating the key
-#
-# Generate keys once (never commit the private key):
-#   cd desktop && npx tauri signer generate -w ~/.tauri/kryptix.key
-#   Put the printed public key into desktop/src-tauri/tauri.conf.json
-#   → plugins.updater.pubkey
-#   Store the private key + password as the secrets above.
+# Users install new versions by downloading the installer from Releases.
+# Local vault data lives in the OS app-data directory and is preserved.
 
 name: Desktop release
 
@@ -71,8 +64,6 @@ jobs:
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           projectPath: desktop
           tagName: ${{ github.ref_name }}
@@ -80,10 +71,9 @@ jobs:
           releaseBody: |
             Desktop build for ${{ github.ref_name }}.
 
-            Installers and `latest.json` (for in-app auto-update) are attached.
-            Your local vault data is stored outside the app install directory and is preserved across updates.
+            Download the installer for your platform below.
+            Kryptix is fully offline and does not auto-update; install over an existing copy when you want a new version.
+            Your local vault data is stored outside the app install directory and is preserved across upgrades.
           releaseDraft: false
           prerelease: false
-          includeUpdaterJson: true
-          updaterJsonPreferNsis: true
           args: ${{ matrix.args }}
