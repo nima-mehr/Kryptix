@@ -1,6 +1,6 @@
 [package]
 name = "kryptix"
-version = "0.1.0"
+version = "1.0.0"
 description = "Kryptix - Secure password and recovery phrase vault"
 authors = ["Kryptix Team"]
 edition = "2021"
