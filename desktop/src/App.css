@@ -174,7 +174,7 @@ html, body, #root {
 .settings-label { font-size: 13px; color: var(--text-muted); font-weight: 600; }
 .settings-options { display: flex; flex-wrap: wrap; gap: 6px; }
 .shortcuts-hint { margin: 0; font-size: 12px; color: var(--text-muted); }
-.settings-hint { font-size: 12px; align-self: center; }
+.settings-hint { font-size: 12px; align-self: center; margin: 4px 0 0; }
 .toast-stack {
   position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column;
   gap: 8px; z-index: 200; max-width: min(360px, calc(100vw - 32px));
@@ -193,69 +193,34 @@ html, body, #root {
 }
 .confirm-delete { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .confirm-delete-label { font-size: 12px; color: var(--danger); font-weight: 600; }
-
-/* Export / import format options (required by ExportModal) */
-.section-checks,
-.import-mode {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.format-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 14px;
-  max-height: 240px;
-  overflow-y: auto;
-}
+.section-checks, .import-mode { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.format-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; max-height: 240px; overflow-y: auto; }
 .format-option {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  cursor: pointer;
-  background: #0e131c;
+  display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: 10px; cursor: pointer; background: #0e131c;
 }
-.format-option.active {
-  border-color: var(--accent);
-  background: rgba(91, 140, 255, 0.08);
-}
+.format-option.active { border-color: var(--accent); background: rgba(91, 140, 255, 0.08); }
 .format-option input { margin-top: 3px; }
 .format-option strong { display: block; font-size: 13px; color: var(--text); }
-.format-option small {
-  display: block; margin-top: 2px; font-size: 12px; color: var(--text-muted);
-}
+.format-option small { display: block; margin-top: 2px; font-size: 12px; color: var(--text-muted); }
 .format-badge {
-  display: inline-block; margin-left: 8px; padding: 1px 7px;
-  font-size: 10px; font-weight: 600; letter-spacing: 0.02em; vertical-align: middle;
-  color: #0b1220; background: linear-gradient(180deg, #7dffb3, var(--success));
-  border-radius: 999px;
+  display: inline-block; margin-left: 8px; padding: 1px 7px; font-size: 10px; font-weight: 600;
+  color: #0b1220; background: linear-gradient(180deg, #7dffb3, var(--success)); border-radius: 999px;
 }
 .format-note {
-  margin: 0 0 12px; padding: 10px 12px; font-size: 12px; line-height: 1.45;
-  color: var(--text-muted); background: rgba(91, 140, 255, 0.06);
-  border: 1px solid rgba(91, 140, 255, 0.18); border-radius: 10px;
+  margin: 0 0 12px; padding: 10px 12px; font-size: 12px; line-height: 1.45; color: var(--text-muted);
+  background: rgba(91, 140, 255, 0.06); border: 1px solid rgba(91, 140, 255, 0.18); border-radius: 10px;
 }
 .file-picked { margin: 8px 0 12px; word-break: break-all; }
 .detect-kind { color: var(--text-muted); font-weight: 400; }
-
-/* Categories */
-.category-bar {
-  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; padding: 0 2px;
-}
+.category-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; padding: 0 2px; }
 .chip {
   display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
   font-size: 12px; font-weight: 500; color: var(--text-muted);
   background: #0e131c; border: 1px solid var(--border); border-radius: 999px; cursor: pointer;
 }
 .chip:hover { color: var(--text); border-color: #3a4a66; }
-.chip.active {
-  color: #eaf1ff; border-color: var(--accent); background: rgba(91, 140, 255, 0.14);
-}
+.chip.active { color: #eaf1ff; border-color: var(--accent); background: rgba(91, 140, 255, 0.14); }
 .chip-add { border-style: dashed; }
 .chip-count {
   font-size: 10px; padding: 1px 6px; border-radius: 999px;
@@ -263,26 +228,28 @@ html, body, #root {
 }
 .chip.active .chip-count { background: rgba(91, 140, 255, 0.25); color: #cfe0ff; }
 .new-cat-inline { display: inline-flex; gap: 6px; align-items: center; }
-.input-sm {
-  padding: 6px 10px !important; font-size: 12px !important; min-width: 140px; width: auto !important;
-}
+.input-sm { padding: 6px 10px !important; font-size: 12px !important; min-width: 140px; width: auto !important; }
 .category-manage { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
 .entry-category {
   font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
   color: #9ec1ff; background: rgba(91, 140, 255, 0.12); border: 1px solid rgba(91, 140, 255, 0.22);
 }
-
-/* Multi-select / bulk */
 .select-all-row { display: flex; align-items: center; padding: 4px 2px 8px; }
 .entry-select { display: flex; align-items: center; padding-right: 10px; cursor: pointer; }
-.entry-row-selected {
-  border-color: var(--accent); background: rgba(91, 140, 255, 0.08);
-}
+.entry-row-selected { border-color: var(--accent); background: rgba(91, 140, 255, 0.08); }
 .bulk-bar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 10px; padding: 10px 12px; margin: 0 0 12px;
-  background: rgba(91, 140, 255, 0.1); border: 1px solid rgba(91, 140, 255, 0.28);
-  border-radius: 12px;
+  background: rgba(91, 140, 255, 0.1); border: 1px solid rgba(91, 140, 255, 0.28); border-radius: 12px;
 }
 .bulk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .bulk-category-picker { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Auto-update */
+.update-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 10px 14px; margin: 0 0 10px;
+  background: rgba(91, 140, 255, 0.12); border: 1px solid rgba(91, 140, 255, 0.35);
+  border-radius: 12px; font-size: 13px; color: var(--text);
+}
+.update-banner strong { color: var(--accent); }

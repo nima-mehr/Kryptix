@@ -37,7 +37,9 @@ import "./App.css";
 
 type Mode = "loading" | "create" | "unlock" | "unlocked";
 
+/** Compact size for create / unlock — fits the login card + borders. */
 const LOGIN_SIZE = { width: 460, height: 500 };
+/** Working size once the vault is open. */
 const VAULT_SIZE = { width: 920, height: 640 };
 const LOGIN_MIN = { width: 420, height: 420 };
 const VAULT_MIN = { width: 720, height: 520 };
@@ -133,6 +135,7 @@ function App() {
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       const mod = e.ctrlKey || e.metaKey;
+
       if (e.key === "Escape") {
         if (exportOpen) {
           setExportOpen(false);
@@ -149,7 +152,9 @@ function App() {
         }
         return;
       }
+
       if (!mod) return;
+
       if (e.key === "l" || e.key === "L") {
         if (mode === "unlocked") {
           e.preventDefault();
@@ -249,7 +254,9 @@ function App() {
         toast("Biometric unlock disabled", "info");
       } else {
         const master = getSessionMaster();
-        if (!master) throw new Error("Unlock with your password first");
+        if (!master) {
+          throw new Error("Unlock with your password first");
+        }
         await enableBiometrics(master);
         setBioEnabled(true);
         setBioCanUnlock(true);
@@ -359,6 +366,7 @@ function App() {
                 )}
               </div>
             </div>
+
             {error && <p className="error">{error}</p>}
           </section>
         )}
@@ -406,7 +414,9 @@ function App() {
                   {IDLE_OPTIONS.map((o) => (
                     <button
                       key={o.ms}
-                      className={idleMs === o.ms ? "btn sm primary" : "btn sm"}
+                      className={
+                        idleMs === o.ms ? "btn sm primary" : "btn sm"
+                      }
                       onClick={() => changeIdle(o.ms)}
                     >
                       {o.label}
@@ -438,10 +448,18 @@ function App() {
 
                 <span className="settings-label">Help</span>
                 <div className="settings-options">
-                  <button className="btn sm" type="button" onClick={() => setInfoMode("faq")}>
+                  <button
+                    className="btn sm"
+                    type="button"
+                    onClick={() => setInfoMode("faq")}
+                  >
                     FAQ
                   </button>
-                  <button className="btn sm" type="button" onClick={() => setInfoMode("about")}>
+                  <button
+                    className="btn sm"
+                    type="button"
+                    onClick={() => setInfoMode("about")}
+                  >
                     About
                   </button>
                 </div>
@@ -453,9 +471,15 @@ function App() {
               </div>
             )}
 
-            {section === "passwords" && <PasswordsPanel key={"p-" + panelKey} />}
-            {section === "recovery" && <RecoveryPhrasesPanel key={"r-" + panelKey} />}
-            {section === "hardcoded" && <HardcodedPanel key={"h-" + panelKey} />}
+            {section === "passwords" && (
+              <PasswordsPanel key={"p-" + panelKey} />
+            )}
+            {section === "recovery" && (
+              <RecoveryPhrasesPanel key={"r-" + panelKey} />
+            )}
+            {section === "hardcoded" && (
+              <HardcodedPanel key={"h-" + panelKey} />
+            )}
           </div>
         )}
       </main>
